@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8-sinf Informatika | Veb-sahifa dizaynini tanlash va ularni boshqarish. Ranglar</title>
+    <style>
+        /* Asosiy ranglar va dizayn o'zgaruvchilari */
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --primary-light: #e0e7ff;
+            --secondary: #0ea5e9;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --sidebar-width: 275px;
+            --radius: 14px;
+            --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Yon menyu (Sidebar) */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, #1e1b4b 0%, #312e81 100%);
+            color: #ffffff;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.14);
+        }
+
+        .sidebar-header {
+            padding: 20px 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 16px;
+            color: #fff;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(56, 189, 248, 0.35);
+        }
+
+        .sidebar-title h2 {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .sidebar-title span {
+            font-size: 12px;
+            color: #c7d2fe;
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 12px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .nav-item {
+            margin-bottom: 5px;
+        }
+
+        .nav-btn {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #e0e7ff;
+            padding: 10px 12px;
+            border-radius: 10px;
+            text-align: left;
+            font-size: 13.5px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .nav-btn.active {
+            background: #4f46e5;
+            color: #fff;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.45);
+        }
+
+        .nav-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11.5px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .nav-btn.active .nav-num {
+            background: #ffffff;
+            color: var(--primary);
+        }
+
+        /* 45 daqiqalik taymer bloki */
+        .sidebar-footer {
+            padding: 14px 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(0, 0, 0, 0.18);
+        }
+
+        .timer-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 10px 12px;
+            border-radius: 10px;
+        }
+
+        .timer-display {
+            font-family: 'Consolas', monospace;
+            font-size: 20px;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+
+        .timer-controls button {
+            background: #4f46e5;
+            border: none;
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-left: 4px;
+            transition: background 0.2s;
+        }
+
+        .timer-controls button:hover {
+            background: #6366f1;
+        }
+
+        /* Asosiy kontent qismi */
+        .main-wrapper {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        /* Yuqori sarlavha paneli */
+        .top-header {
+            background: linear-gradient(135deg, #ffffff 0%, #eef2ff 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 24px 32px;
+        }
+
+        .mobile-bar {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .menu-toggle {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .meta-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-subject { background: #e0e7ff; color: #3730a3; }
+        .badge-grade { background: #dbeafe; color: #1e40af; }
+        .badge-time { background: #fef3c7; color: #92400e; }
+        .badge-score { background: #d1fae5; color: #065f46; }
+
+        .lesson-main-title {
+            font-size: 25px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 14px;
+            line-height: 1.3;
+        }
+
+        .header-goals-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .goal-card {
+            background: #ffffff;
+            border: 1px solid #c7d2fe;
+            border-radius: 12px;
+            padding: 14px 16px;
+            box-shadow: 0 2px 8px rgba(79, 70, 229, 0.04);
+        }
+
+        .goal-card h4 {
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .goal-card p, .goal-card ul {
+            font-size: 13.5px;
+            color: #334155;
+        }
+
+        .goal-card ul {
+            padding-left: 18px;
+        }
+
+        /* Bo'limlar maydoni */
+        .content-area {
+            padding: 28px 32px 60px;
+            max-width: 1180px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .section-panel {
+            display: none;
+            animation: fadeSlide 0.3s ease;
+        }
+
+        .section-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 22px;
+        }
+
+        .section-heading {
+            font-size: 22px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-sub {
+            color: var(--text-muted);
+            font-size: 14.5px;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+
+        /* Jadvallar */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 14px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 12px 14px;
+            text-align: left;
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        tr:nth-child(even) td {
+            background: #fcfdff;
+        }
+
+        /* Grid yordamchilari */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        /* Eslatma va ma'lumot qutilari */
+        .callout {
+            padding: 16px 18px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+            background: #eef2ff;
+            margin: 14px 0;
+            font-size: 14.5px;
+        }
+
+        .callout.warn {
+            border-left-color: var(--accent);
+            background: #fffbeb;
+        }
+
+        .callout.success {
+            border-left-color: var(--success);
+            background: #ecfdf5;
+        }
+
+        /* Kod bloki */
+        pre.code-box {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 16px;
+            border-radius: 10px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 13.5px;
+            overflow-x: auto;
+            line-height: 1.5;
+            margin: 10px 0;
+        }
+
+        /* Tugmalar */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-success { background: var(--success); color: #fff; }
+        .btn-success:hover { background: #059669; }
+        .btn-outline { background: #fff; color: var(--text-main); border: 1px solid var(--border); }
+        .btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; }
+
+        /* Interaktiv RGB/HEX/RGBA rang mikseri */
+        .mixer-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .slider-row {
+            margin-bottom: 14px;
+        }
+
+        .slider-row label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .color-preview-box {
+            border-radius: 14px;
+            padding: 24px;
+            border: 2px solid var(--border);
+            text-align: center;
+            transition: all 0.2s ease;
+            min-height: 215px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .code-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+            justify-content: center;
+        }
+
+        .pill {
+            background: rgba(255, 255, 255, 0.92);
+            color: #0f172a;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+
+        .pill:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Mini brauzer simulyatori */
+        .mini-browser {
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        .browser-top {
+            background: #e2e8f0;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot { width: 11px; height: 11px; border-radius: 50%; }
+        .dot-r { background: #ef4444; }
+        .dot-y { background: #f59e0b; }
+        .dot-g { background: #10b981; }
+
+        .browser-url {
+            background: #fff;
+            padding: 3px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #64748b;
+            flex: 1;
+            margin-left: 8px;
+        }
+
+        .mini-site-body {
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        /* Jonli HTML/CSS muharriri */
+        .editor-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .code-textarea {
+            width: 100%;
+            height: 290px;
+            font-family: 'Consolas', monospace;
+            font-size: 13.5px;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #0f172a;
+            color: #f8fafc;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .live-iframe {
+            width: 100%;
+            height: 290px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #ffffff;
+        }
+
+        /* Moslashtirish va Test elementlari */
+        .match-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding: 12px 14px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .match-row select {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 14px;
+            background: #fff;
+            min-width: 240px;
+            max-width: 100%;
+        }
+
+        .quiz-q {
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            background: #fcfdff;
+        }
+
+        .quiz-q p.q-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .quiz-opt {
+            display: block;
+            padding: 10px 12px;
+            margin-bottom: 6px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            background: #fff;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.15s;
+        }
+
+        .quiz-opt:hover {
+            background: #eef2ff;
+        }
+
+        .quiz-opt input {
+            margin-right: 8px;
+            accent-color: var(--primary);
+        }
+
+        .quiz-opt.correct-ans {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+            font-weight: 600;
+        }
+
+        .quiz-opt.wrong-ans {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+
+        /* 8-bo'lim: Uyga vazifa yo'l xaritasi */
+        .roadmap-step {
+            border: 1px solid #cbd5e1;
+            border-left: 5px solid var(--primary);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-bottom: 14px;
+            background: #ffffff;
+        }
+
+        .roadmap-step-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .step-tag {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: 800;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .self-check {
+            margin-top: 10px;
+            padding: 10px 12px;
+            background: #f0fdf4;
+            border: 1px dashed #22c55e;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #166534;
+        }
+
+        /* 10-bo'lim: Bonus Neon Kalkulyator */
+        .calc-studio-grid {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .neon-calc {
+            background: #0f172a;
+            border-radius: 22px;
+            padding: 20px;
+            border: 2px solid #38bdf8;
+            box-shadow: 0 0 28px rgba(56, 189, 248, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .calc-screen {
+            background: #020617;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            text-align: right;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .calc-history-line {
+            font-family: 'Consolas', monospace;
+            font-size: 12px;
+            color: #94a3b8;
+            min-height: 18px;
+            word-break: break-all;
+        }
+
+        .calc-main-val {
+            font-family: 'Consolas', monospace;
+            font-size: 30px;
+            font-weight: 800;
+            color: #38bdf8;
+            overflow-x: auto;
+        }
+
+        .calc-keys {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .c-btn {
+            padding: 14px 0;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: #1e293b;
+            color: #f8fafc;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.2s, background 0.2s;
+        }
+
+        .c-btn:hover {
+            background: #334155;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+        }
+
+        .c-btn:active {
+            transform: scale(0.95);
+        }
+
+        .c-btn.op {
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.12);
+        }
+
+        .c-btn.eq {
+            background: #38bdf8;
+            color: #0f172a;
+            grid-column: span 2;
+        }
+
+        .c-btn.clr {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+        }
+
+        .calc-history-log {
+            margin-top: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 12px;
+            color: #cbd5e1;
+            max-height: 85px;
+            overflow-y: auto;
+            font-family: 'Consolas', monospace;
+        }
+
+        .nav-footer-btns {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Bildirishnoma (Toast) */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 600;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+            display: none;
+            z-index: 2000;
+        }
+
+        /* Mobil va planshet ekranlariga moslashuv */
+        @media (max-width: 960px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main-wrapper {
+                margin-left: 0;
+            }
+            .mobile-bar {
+                display: flex;
+            }
+            .header-goals-grid, .grid-2, .grid-3, .mixer-grid, .editor-split, .calc-studio-grid {
+                grid-template-columns: 1fr;
+            }
+            .top-header, .content-area {
+                padding: 18px;
+            }
+            .lesson-main-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- YON MENYU (SIDEBAR) -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-badge">HTML</div>
+            <div class="sidebar-title">
+                <h2>8-sinf Informatika</h2>
+                <span>Interaktiv Elektron Darslik</span>
+            </div>
+        </div>
+
+        <ul class="nav-list" id="navList">
+            <li class="nav-item"><button class="nav-btn active" data-target="sec-1"><span class="nav-num">1</span> Dars haqida</button></li>
+            <li class="nav-item"><button class="nav-btn" data-target="sec-2"><span class="nav-num">2</span> Dars konspekti</button></li>
+            <li class="nav-item"><button class="nav-btn" data-target="sec-3"><span class="nav-num">3</span> Nazariy ma’lumotlar</button></li>
+            <li class="nav-item"><button class="nav-btn" data-target="sec-4"><span class="nav-num">4</span> Ko‘rgazmali misollar</button></li>
+            <li class="nav-item"><button class="nav-btn" data-target="sec-5"><span class="nav-num">5</span> Amaliy mashg‘ulotlar</button></li>
+            <li class="nav-item"><button class="nav-btn" data-target="sec-6"><span class="nav-num">6</span> Mustahkamlash</button></li>
+            <li class="nav-item"><button class="nav-btn" data-target="sec-7"><span class="nav-num">7</span> Test sinovi</button></li>
+            <li class="nav-item"><button class="nav-btn" data-target="sec-8"><span class="nav-num">8</span> Uyga vazifa (Yo‘l xaritasi)</button></li>
+            <li class="nav-item"><button class="nav-btn" data-target="sec-9"><span class="nav-num">9</span> Baholash mezonlari</button></li>
+            <li class="nav-item"><button class="nav-btn" data-target="sec-10" style="border: 1px dashed rgba(56, 189, 248, 0.5);"><span class="nav-num">★</span> Bonus: Neon Kalkulyator</button></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div style="font-size: 11px; color: #c7d2fe; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Dars taymeri (45 daqiqa)</div>
+            <div class="timer-box">
+                <span class="timer-display" id="timerDisplay">45:00</span>
+                <div class="timer-controls">
+                    <button id="timerStartBtn" title="Boshlash / To‘xtatish">▶</button>
+                    <button id="timerResetBtn" title="Qayta tiklash">↺</button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ASOSIY KONTENT -->
+    <div class="main-wrapper">
+        <!-- YUQORI SARLAVHA PANELI -->
+        <header class="top-header">
+            <div class="mobile-bar">
+                <button class="menu-toggle" id="menuToggle">☰ Bo‘limlar menyusi</button>
+                <span style="font-weight: 700; color: var(--primary);">8-sinf Informatika</span>
+            </div>
+
+            <div class="meta-badges">
+                <span class="badge badge-subject">📘 Fan: Informatika va axborot texnologiyalari</span>
+                <span class="badge badge-grade">🎓 Sinf: 8-sinf</span>
+                <span class="badge badge-time">⏱ Davomiyligi: 45 daqiqa</span>
+                <span class="badge badge-score" id="globalScoreBadge">🏆 To‘plangan ball: 0 / 100</span>
+            </div>
+
+            <h1 class="lesson-main-title">Mavzu: Veb-sahifa dizaynini tanlash va ularni boshqarish. Ranglar</h1>
+
+            <div class="header-goals-grid">
+                <div class="goal-card">
+                    <h4>🎯 Darsning asosiy maqsadi</h4>
+                    <p>O‘quvchilarga veb-sahifa dizaynida ranglar uyg‘unligi (koloristika) qoidalarini, HTML va CSS muhitida ranglarni <strong>nomi, HEX (#RRGGBB)</strong> hamda <strong>RGB / RGBA</strong> formatlarida boshqarishni o‘rgatish va amaliy ko‘nikma hosil qilish.</p>
+                </div>
+                <div class="goal-card">
+                    <h4>✅ O‘quvchi uchun o‘zlashtirish ko‘rsatkichlari</h4>
+                    <ul>
+                        <li>Asosiy veb-rang nomlari, HEX va RGB kodlarini farqlay oladi;</li>
+                        <li>Fon (<code>background-color</code>) va matn (<code>color</code>) ranglarini to‘g‘ri kontrastda tanlaydi;</li>
+                        <li>Veb-sahifa va interaktiv kalkulyator dizaynini ranglar orqali boshqara oladi.</li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- BO'LIMLAR MAYDONI -->
+        <main class="content-area">
+
+            <!-- 1. DARS HAQIDA -->
+            <section class="section-panel active" id="sec-1">
+                <div class="card">
+                    <h2 class="section-heading">1. Dars haqida umumiy ma’lumot</h2>
+                    <p class="section-sub">Darsning pasporti, pedagogik vazifalari va kutilayotgan natijalar tavsifi.</p>
+
+                    <div class="table-wrap">
+                        <table>
+                            <tr>
+                                <th style="width: 28%;">Ko‘rsatkich nomi</th>
+                                <th>Batafsil ma’lumot</th>
+                            </tr>
+                            <tr>
+                                <td><strong>O‘quv fani va sinf</strong></td>
+                                <td>Informatika va axborot texnologiyalari, 8-sinf</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bo‘lim va mavzu</strong></td>
+                                <td>Veb-dizayn asoslari (HTML va CSS). Veb-sahifa dizaynini tanlash va ularni boshqarish. Ranglar</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dars turi va shakli</strong></td>
+                                <td>Yangi bilim berish, ko‘nikma va malakalarni shakllantirish (aralash, interaktiv amaliy dars)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ta’limiy maqsad</strong></td>
+                                <td>Veb-sahifa dizaynini rejalashtirish, rang modellari (RGB, HEX, rang nomlari) va CSS rang xususiyatlarini o‘zlashtirish.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tarbiyaviy maqsad</strong></td>
+                                <td>O‘quvchilarda estetik did, ranglar uyg‘unligini his qilish, axborot madaniyati va jamoada ishlash ko‘nikmalarini tarbiyalash.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Rivojlantiruvchi maqsad</strong></td>
+                                <td>Mantiqiy va kreativ fikrlashni, muammoli vaziyatlarda mustaqil dizaynerlik yechimi topish qobiliyatini rivojlantirish.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Kerakli jihozlar</strong></td>
+                                <td>Kompyuterlar, proyektor yoki interaktiv doska, brauzer (Chrome/Edge), matn muharriri (VS Code / Notepad++), mazkur elektron darslik.</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="callout">
+                        <strong>💡 Metodist tavsiyasi:</strong> Dars davomida o‘quvchilar nafaqat tayyor rang kodlarini yodlashlari, balki <em>“Nima uchun qizil fonga ko‘k matn yozib bo‘lmaydi?”</em> degan savol orqali kontrast va foydalanuvchi qulayligi (UX/UI) tamoyillarini tushunib yetishlari lozim.
+                    </div>
+                </div>
+
+                <div class="nav-footer-btns">
+                    <span></span>
+                    <button class="btn btn-primary" onclick="goToSection('sec-2')">2-bo‘lim: Dars konspekti →</button>
+                </div>
+            </section>
+
+            <!-- 2. DARS KONSPEKTI -->
+            <section class="section-panel" id="sec-2">
+                <div class="card">
+                    <h2 class="section-heading">2. Darsning to‘liq metodik konspekti (45 daqiqa)</h2>
+                    <p class="section-sub">Dars bosqichlari, vaqt taqsimoti, o‘qituvchi va o‘quvchi faoliyati xronologiyasi.</p>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width: 18%;">Dars bosqichi</th>
+                                    <th style="width: 10%;">Vaqt</th>
+                                    <th style="width: 36%;">O‘qituvchi faoliyati</th>
+                                    <th style="width: 36%;">O‘quvchi faoliyati</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>I. Tashkiliy qism</strong></td>
+                                    <td>3 daq</td>
+                                    <td>Salomlashadi, davomatni aniqlaydi, kompyuterlarning ishchi holatini tekshiradi va darsga psixologik tayyorgarlik ko‘radi.</td>
+                                    <td>Darsga tayyorlanadi, navbatchi axborot beradi, ish o‘rnini tartibga keltiradi.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>II. O‘tgan mavzuni takrorlash va motivatsiya</strong></td>
+                                    <td>5 daq</td>
+                                    <td>HTML hujjat tuzilishi (<code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code>) bo‘yicha blits-savollar beradi. Ekranda ikki xil saytni ko‘rsatadi: biri oq-qora va tartibsiz, ikkinchisi chiroyli ranglangan. Farqini so‘raydi.</td>
+                                    <td>Savollarga javob beradi, ikki veb-sahifani taqqoslab, dizayn va ranglarning veb-saytdagi o‘rni haqida fikr bildiradi.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>III. Yangi mavzu bayoni</strong></td>
+                                    <td>14 daq</td>
+                                    <td>Veb-dizayn tamoyillari (60–30–10 qoidasi), HTML/CSS da rang berishning 3 asosiy usuli (Nomi, HEX, RGB/RGBA) hamda <code>color</code> va <code>background-color</code> xususiyatlarini interaktiv mikserda tushuntiradi.</td>
+                                    <td>Yangi tushunchalarni daftarga qayd etadi, rang mikserida rang kodlari o‘zgarishini kuzatadi va savollar beradi.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>IV. Amaliy mashg‘ulot</strong></td>
+                                    <td>13 daq</td>
+                                    <td>O‘quvchilarga 3 bosqichli amaliy topshiriq va Bonus Neon Kalkulyator dizaynini ranglar orqali boshqarishni ko‘rsatadi. Individual yordam beradi.</td>
+                                    <td>Kompyuterda berilgan HTML/CSS kodni tahrirlaydi, turli rang sxemalarini qo‘llab natijani brauzer oynasida tekshiradi.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>V. Mustahkamlash va Test sinovi</strong></td>
+                                    <td>7 daq</td>
+                                    <td>Moslashtirish mashqi (20 ball) va 8 savoldan iborat interaktiv test sinovini (80 ball) o‘tkazadi, xatolarni tahlil qiladi.</td>
+                                    <td>Interaktiv topshiriq va testni bajaradi, o‘z ballarini ko‘radi va xato javoblar ustida ishlaydi.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>VI. Yakunlash, baholash va uyga vazifa</strong></td>
+                                    <td>3 daq</td>
+                                    <td>Darsni umumlashtiradi, faol o‘quvchilarni mezon asosida baholaydi va uyga vazifaning 5 qadamli yo‘l xaritasini tushuntiradi.</td>
+                                    <td>Baholarini biladi, uyga vazifa shartlarini kundalik va daftariga yozib oladi.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="callout success">
+                        <strong>📋 Daftarga yozish uchun qisqacha tayanch konspekt:</strong><br>
+                        1. <strong>Veb-dizayn</strong> — veb-sahifaning tashqi ko‘rinishi, tuzilishi, shriftlari va ranglar uyg‘unligini loyihalash jarayoni.<br>
+                        2. <strong>60–30–10 qoidasi:</strong> 60% asosiy fon rangi, 30% qo‘shimcha brend rangi, 10% yorqin urg‘u (tugma) rangi.<br>
+                        3. <strong>CSS da rang berish usullari:</strong> Rang nomi (<code>red</code>, <code>navy</code>), HEX kod (<code>#FF5733</code>), RGB/RGBA format (<code>rgb(255, 87, 51)</code>).<br>
+                        4. <strong>Asosiy CSS xususiyatlar:</strong> <code>color</code> — matn rangi; <code>background-color</code> — orqa fon rangi; <code>border-color</code> — chegara rangi.
+                    </div>
+                </div>
+
+                <div class="nav-footer-btns">
+                    <button class="btn btn-outline" onclick="goToSection('sec-1')">← 1-bo‘lim: Dars haqida</button>
+                    <button class="btn btn-primary" onclick="goToSection('sec-3')">3-bo‘lim: Nazariy ma’lumotlar →</button>
+                </div>
+            </section>
+
+            <!-- 3. NAZARIY MA'LUMOTLAR -->
+            <section class="section-panel" id="sec-3">
+                <div class="card">
+                    <h2 class="section-heading">3. Nazariy ma’lumotlar</h2>
+                    <p class="section-sub">Veb-sahifa dizayni asoslari, ranglar nazariyasi va ranglarni kodlash tizimlari.</p>
+
+                    <h3>3.1. Veb-sahifa dizaynini tanlash va boshqarish (“60–30–10” oltin qoidasi)</h3>
+                    <p style="margin-bottom: 14px;">Foydalanuvchi veb-saytga kirganida dastlabki <strong>3–5 soniya</strong> ichida uning dizayniga qarab saytda qolish yoki chiqib ketish haqida qaror qabul qiladi. Professional veb-dizaynda <strong>“60–30–10” oltin qoidasi</strong> qo‘llaniladi:</p>
+
+                    <div class="grid-3" style="margin-bottom: 20px;">
+                        <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px;">
+                            <div style="height: 14px; background: #e2e8f0; border-radius: 6px; margin-bottom: 10px;"></div>
+                            <h4 style="color: #0f172a; margin-bottom: 4px;">60% — Asosiy fon rangi</h4>
+                            <p style="font-size: 13.5px; color: #475569;">Sahifaning katta qismini egallaydigan neytral, ko‘zni charchatmaydigan rang (masalan: oq <code>#FFFFFF</code> yoki och kulrang <code>#F8FAFC</code>).</p>
+                        </div>
+                        <div style="background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 12px; padding: 16px;">
+                            <div style="height: 14px; background: #4f46e5; border-radius: 6px; margin-bottom: 10px;"></div>
+                            <h4 style="color: #3730a3; margin-bottom: 4px;">30% — Qo‘shimcha (brend) rang</h4>
+                            <p style="font-size: 13.5px; color: #334155;">Sarlavhalar, menyular va muhim bloklarni ajratib turuvchi asosiy mavzu rangi (masalan: to‘q ko‘k yoki zumrad yashil).</p>
+                        </div>
+                        <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 16px;">
+                            <div style="height: 14px; background: #f59e0b; border-radius: 6px; margin-bottom: 10px;"></div>
+                            <h4 style="color: #92400e; margin-bottom: 4px;">10% — Urg‘u (aksent) rangi</h4>
+                            <p style="font-size: 13.5px; color: #475569;">Harakatga undovchi tugmalar (“Ro‘yxatdan o‘tish”, “Yuklab olish”) va muhim bildirishnomalar uchun yorqin rang.</p>
+                        </div>
+                    </div>
+
+                    <h3>3.2. HTML va CSS da ranglarni ifodalashning 3 ta asosiy usuli</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Usul nomi</th>
+                                    <th>Yozilish sintaksisi</th>
+                                    <th>Tushuntirish</th>
+                                    <th>Misol</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>1. Rang nomlari (Color Names)</strong></td>
+                                    <td><code>color: red;</code></td>
+                                    <td>Ingliz tilidagi tayyor standart rang nomlari (HTML/CSS da 140 ta standart nom mavjud).</td>
+                                    <td><code>white</code>, <code>black</code>, <code>blue</code>, <code>green</code>, <code>orange</code>, <code>navy</code></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>2. HEX (O‘n oltilik kod)</strong></td>
+                                    <td><code>color: #RRGGBB;</code></td>
+                                    <td><code>#</code> belgisidan keyin 6 ta belgi (0–9 va A–F) yoziladi: dastlabki 2 tasi Qizil (RR), keyingisi Yashil (GG), oxirgisi Ko‘k (BB).</td>
+                                    <td><code>#FF0000</code> (qizil), <code>#00FF00</code> (yashil), <code>#0000FF</code> (ko‘k), <code>#FFFFFF</code> (oq)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>3. RGB va RGBA modeli</strong></td>
+                                    <td><code>rgb(r, g, b)</code><br><code>rgba(r, g, b, a)</code></td>
+                                    <td>Har bir kanal <strong>0 dan 255 gacha</strong> qiymat oladi. RGBA dagi <code>a</code> (alpha) 0.0 dan 1.0 gacha shaffoflikni bildiradi.</td>
+                                    <td><code>rgb(79, 70, 229)</code><br><code>rgba(0, 0, 0, 0.5)</code> (50% shaffof)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="callout warn">
+                        <strong>⚠️ Kontrast qoidasi:</strong> Matn har doim fonga nisbatan aniq o‘qilishi shart! Och rangli fonda (oq, sariq, och havorang) <strong>to‘q rangli matn</strong>, to‘q rangli fonda (qora, to‘q ko‘k, binafsha) esa <strong>och rangli matn</strong> ishlatiladi.
+                    </div>
+                </div>
+
+                <div class="nav-footer-btns">
+                    <button class="btn btn-outline" onclick="goToSection('sec-2')">← 2-bo‘lim: Dars konspekti</button>
+                    <button class="btn btn-primary" onclick="goToSection('sec-4')">4-bo‘lim: Ko‘rgazmali misollar →</button>
+                </div>
+            </section>
+
+            <!-- 4. KO'RGAZMALI MISOLLAR -->
+            <section class="section-panel" id="sec-4">
+                <div class="card">
+                    <h2 class="section-heading">4. Ko‘rgazmali misollar va Interaktiv laboratoriya</h2>
+                    <p class="section-sub">Slayderlar yordamida RGB ranglarni aralashtiring va tayyor veb-sahifa dizayn mavzularini sinab ko‘ring.</p>
+
+                    <h3>4.1. Interaktiv RGB / HEX / RGBA rang mikseri</h3>
+                    <div class="mixer-grid">
+                        <div>
+                            <div class="slider-row">
+                                <label style="color: #dc2626;"><span>🔴 Qizil (Red):</span> <span id="valR">79</span></label>
+                                <input type="range" id="rangeR" min="0" max="255" value="79">
+                            </div>
+                            <div class="slider-row">
+                                <label style="color: #059669;"><span>🟢 Yashil (Green):</span> <span id="valG">70</span></label>
+                                <input type="range" id="rangeG" min="0" max="255" value="70">
+                            </div>
+                            <div class="slider-row">
+                                <label style="color: #2563eb;"><span>🔵 Ko‘k (Blue):</span> <span id="valB">229</span></label>
+                                <input type="range" id="rangeB" min="0" max="255" value="229">
+                            </div>
+                            <div class="slider-row">
+                                <label style="color: #475569;"><span>💧 Shaffoflik (Alpha):</span> <span id="valA">1.0</span></label>
+                                <input type="range" id="rangeA" min="0.1" max="1" step="0.1" value="1">
+                            </div>
+                            <p style="font-size: 13px; color: var(--text-muted);">💡 Kod ustiga bossangiz, nusxa olinadi!</p>
+                        </div>
+
+                        <div class="color-preview-box" id="colorPreviewBox" style="background-color: rgba(79, 70, 229, 1); color: #ffffff;">
+                            <div style="font-size: 18px; font-weight: 800; margin-bottom: 6px;" id="previewTitle">Hosil bo‘lgan rang namunasi</div>
+                            <div style="font-size: 13px; opacity: 0.9;" id="contrastHint">Kontrast: To‘q fon — oq matn tavsiya etiladi</div>
+                            <div class="code-pills">
+                                <span class="pill" id="hexPill" onclick="copyText(this)">#4F46E5</span>
+                                <span class="pill" id="rgbPill" onclick="copyText(this)">rgb(79, 70, 229)</span>
+                                <span class="pill" id="rgbaPill" onclick="copyText(this)">rgba(79, 70, 229, 1)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>4.2. Veb-sahifa dizayn mavzularini boshqarish simulyatori</h3>
+                    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 14px;">Quyidagi tugmalarni bosib, bitta veb-sahifaning ranglar sxemasini qanday boshqarish mumkinligini kuzating:</p>
+
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+                        <button class="btn btn-outline" onclick="applySiteTheme('light')">☀️ Klassik oq mavzu</button>
+                        <button class="btn btn-outline" onclick="applySiteTheme('dark')">🌙 Tungi rejim (Dark Mode)</button>
+                        <button class="btn btn-outline" onclick="applySiteTheme('nature')">🌿 Ekologiya (Yashil)</button>
+                        <button class="btn btn-outline" onclick="applySiteTheme('ocean')">🌊 Okean (Moviy)</button>
+                        <button class="btn btn-outline" onclick="applySiteTheme('bad')">❌ Yomon kontrast (Xato misol)</button>
+                    </div>
+
+                    <div class="mini-browser">
+                        <div class="browser-top">
+                            <span class="dot dot-r"></span>
+                            <span class="dot dot-y"></span>
+                            <span class="dot dot-g"></span>
+                            <div class="browser-url">https://maktab-loyihasi.uz/dizayn</div>
+                        </div>
+                        <div class="mini-site-body" id="miniSiteBody" style="background: #ffffff; color: #1e293b;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 2px solid #4f46e5; margin-bottom: 14px;" id="miniSiteHeader">
+                                <strong style="font-size: 18px; color: #4f46e5;" id="miniSiteLogo">8-SINF WEB STUDIO</strong>
+                                <span style="font-size: 13px;">Bosh sahifa | Galereya | Aloqa</span>
+                            </div>
+                            <h4 style="font-size: 20px; margin-bottom: 8px;" id="miniSiteHeading">Veb-dizaynda ranglar uyg‘unligi</h4>
+                            <p style="font-size: 14px; margin-bottom: 14px;" id="miniSiteText">To‘g‘ri tanlangan fon va matn rangi foydalanuvchiga ma’lumotni tez va oson o‘qish imkonini beradi. CSS kodi: <code id="miniSiteCssCode">background-color: #FFFFFF; color: #1E293B;</code></p>
+                            <button id="miniSiteBtn" style="background: #4f46e5; color: #ffffff; border: none; padding: 9px 18px; border-radius: 8px; font-weight: 600;">Batafsil o‘qish</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-footer-btns">
+                    <button class="btn btn-outline" onclick="goToSection('sec-3')">← 3-bo‘lim: Nazariy ma’lumotlar</button>
+                    <button class="btn btn-primary" onclick="goToSection('sec-5')">5-bo‘lim: Amaliy mashg‘ulotlar →</button>
+                </div>
+            </section>
+
+            <!-- 5. AMALIY MASHG'ULOTLAR -->
+            <section class="section-panel" id="sec-5">
+                <div class="card">
+                    <h2 class="section-heading">5. Amaliy mashg‘ulotlar (Jonli HTML/CSS muharriri)</h2>
+                    <p class="section-sub">Topshiriq shartlarini o‘qing, chap oynadagi kodni tahrirlang va “Natijani ko‘rish” tugmasini bosing.</p>
+
+                    <div class="callout">
+                        <strong>🛠 Amaliy topshiriq bosqichlari:</strong><br>
+                        1. <code>body</code> tegining orqa fon rangini (<code>background-color</code>) och havorang (<code>#e0f2fe</code>) yoki o‘zingizga yoqqan och rangga o‘zgartiring.<br>
+                        2. <code>h1</code> sarlavha matn rangini (<code>color</code>) to‘q ko‘k (<code>#0369a1</code>) qiling.<br>
+                        3. <code>.card</code> bloki fonini oq (<code>#ffffff</code>), tugma (<code>button</code>) fonini esa yorqin to‘q sariq (<code>#f59e0b</code>) rangga bo‘yang.
+                    </div>
+
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+                        <button class="btn btn-success" onclick="runLiveCode()">▶ Natijani ko‘rish (Ishga tushirish)</button>
+                        <button class="btn btn-outline" onclick="loadSampleSolution()">✨ Tayyor namunani ko‘rish</button>
+                        <button class="btn btn-outline" onclick="resetLiveCode()">↺ Dastlabki kodga qaytarish</button>
+                    </div>
+
+                    <div class="editor-split">
+                        <div>
+                            <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #334155;">💻 HTML va CSS kodi:</div>
+                            <textarea class="code-textarea" id="liveCodeInput"><!DOCTYPE html>
+<html>
+<head>
+<style>
+  body {
+    background-color: #f1f5f9;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+  }
+  .card {
+    background-color: #ffffff;
+    border-left: 6px solid #4f46e5;
+    padding: 18px;
+    border-radius: 10px;
+  }
+  h1 {
+    color: #1e293b;
+  }
+  p {
+    color: #475569;
+  }
+  button {
+    background-color: #4f46e5;
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Mening birinchi dizaynim!</h1>
+    <p>Men veb-sahifa ranglarini CSS orqali boshqarishni o‘rganyapman.</p>
+    <button>Tasdiqlash</button>
+  </div>
+</body>
+</html></textarea>
+                        </div>
+                        <div>
+                            <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #334155;">🌐 Brauzerdagi ko‘rinishi:</div>
+                            <iframe class="live-iframe" id="livePreviewFrame" title="Natija oynasi"></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-footer-btns">
+                    <button class="btn btn-outline" onclick="goToSection('sec-4')">← 4-bo‘lim: Ko‘rgazmali misollar</button>
+                    <button class="btn btn-primary" onclick="goToSection('sec-6')">6-bo‘lim: Mustahkamlash →</button>
+                </div>
+            </section>
+
+            <!-- 6. MUSTAHKAMLASH -->
+            <section class="section-panel" id="sec-6">
+                <div class="card">
+                    <h2 class="section-heading">6. Mavzuni mustahkamlash mashqi</h2>
+                    <p class="section-sub">Chap ustundagi rang kodlari va CSS xususiyatlarini o‘ng ustundagi mos ta’riflar bilan bog‘lang (Har bir to‘g‘ri javob — 4 ball, jami 20 ball).</p>
+
+                    <div id="matchingContainer">
+                        <div class="match-row">
+                            <span><strong>1.</strong> <code>#FFFFFF</code></span>
+                            <select data-ans="oq">
+                                <option value="">-- Mos javobni tanlang --</option>
+                                <option value="qora">Mutlaq qora rangning HEX kodi</option>
+                                <option value="oq">Mutlaq oq rangning HEX kodi</option>
+                                <option value="qizil">Sof qizil rangning RGB ifodasi</option>
+                                <option value="fon">Elementning orqa fon rangini belgilaydi</option>
+                                <option value="shaffof">50% shaffoflikka ega qora rang</option>
+                            </select>
+                        </div>
+                        <div class="match-row">
+                            <span><strong>2.</strong> <code>#000000</code></span>
+                            <select data-ans="qora">
+                                <option value="">-- Mos javobni tanlang --</option>
+                                <option value="qora">Mutlaq qora rangning HEX kodi</option>
+                                <option value="oq">Mutlaq oq rangning HEX kodi</option>
+                                <option value="qizil">Sof qizil rangning RGB ifodasi</option>
+                                <option value="fon">Elementning orqa fon rangini belgilaydi</option>
+                                <option value="shaffof">50% shaffoflikka ega qora rang</option>
+                            </select>
+                        </div>
+                        <div class="match-row">
+                            <span><strong>3.</strong> <code>rgb(255, 0, 0)</code></span>
+                            <select data-ans="qizil">
+                                <option value="">-- Mos javobni tanlang --</option>
+                                <option value="qora">Mutlaq qora rangning HEX kodi</option>
+                                <option value="oq">Mutlaq oq rangning HEX kodi</option>
+                                <option value="qizil">Sof qizil rangning RGB ifodasi</option>
+                                <option value="fon">Elementning orqa fon rangini belgilaydi</option>
+                                <option value="shaffof">50% shaffoflikka ega qora rang</option>
+                            </select>
+                        </div>
+                        <div class="match-row">
+                            <span><strong>4.</strong> <code>background-color</code></span>
+                            <select data-ans="fon">
+                                <option value="">-- Mos javobni tanlang --</option>
+                                <option value="qora">Mutlaq qora rangning HEX kodi</option>
+                                <option value="oq">Mutlaq oq rangning HEX kodi</option>
+                                <option value="qizil">Sof qizil rangning RGB ifodasi</option>
+                                <option value="fon">Elementning orqa fon rangini belgilaydi</option>
+                                <option value="shaffof">50% shaffoflikka ega qora rang</option>
+                            </select>
+                        </div>
+                        <div class="match-row">
+                            <span><strong>5.</strong> <code>rgba(0, 0, 0, 0.5)</code></span>
+                            <select data-ans="shaffof">
+                                <option value="">-- Mos javobni tanlang --</option>
+                                <option value="qora">Mutlaq qora rangning HEX kodi</option>
+                                <option value="oq">Mutlaq oq rangning HEX kodi</option>
+                                <option value="qizil">Sof qizil rangning RGB ifodasi</option>
+                                <option value="fon">Elementning orqa fon rangini belgilaydi</option>
+                                <option value="shaffof">50% shaffoflikka ega qora rang</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="checkMatching()">Javoblarni tekshirish</button>
+                        <span id="matchResultMsg" style="font-weight: 700; font-size: 15px;"></span>
+                    </div>
+                </div>
+
+                <div class="nav-footer-btns">
+                    <button class="btn btn-outline" onclick="goToSection('sec-5')">← 5-bo‘lim: Amaliy mashg‘ulotlar</button>
+                    <button class="btn btn-primary" onclick="goToSection('sec-7')">7-bo‘lim: Test sinovi →</button>
+                </div>
+            </section>
+
+            <!-- 7. TEST SINOVI -->
+            <section class="section-panel" id="sec-7">
+                <div class="card">
+                    <h2 class="section-heading">7. Bilimni baholash uchun interaktiv test sinovi</h2>
+                    <p class="section-sub">Har bir to‘g‘ri javob 10 ball bilan baholanadi (8 ta savol — jami 80 ball).</p>
+
+                    <div id="quizContainer"></div>
+
+                    <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+                        <button class="btn btn-success" onclick="submitQuiz()">✅ Testni yakunlash va natijani bilish</button>
+                        <button class="btn btn-outline" onclick="resetQuiz()">↺ Testni qayta ishlash</button>
+                    </div>
+
+                    <div id="quizResultBox" style="display: none; margin-top: 18px;" class="callout success"></div>
+                </div>
+
+                <div class="nav-footer-btns">
+                    <button class="btn btn-outline" onclick="goToSection('sec-6')">← 6-bo‘lim: Mustahkamlash</button>
+                    <button class="btn btn-primary" onclick="goToSection('sec-8')">8-bo‘lim: Uyga vazifa →</button>
+                </div>
+            </section>
+
+            <!-- 8. UYGA VAZIFA (BOSQICHMA-BOSQICH YO'L XARITASI) -->
+            <section class="section-panel" id="sec-8">
+                <div class="card">
+                    <h2 class="section-heading">8. Uyga vazifa: “Aqlli Chegirma Kalkulyatori” (Yo‘l xaritasi)</h2>
+                    <p class="section-sub">Darsda kalkulyator va ranglarni boshqarishni o‘rgandingiz. Endi uyda tayyor kodsiz, quyidagi <strong>5 qadamli yo‘l xaritasi</strong> asosida o‘z dasturingizni mustaqil yozing!</p>
+
+                    <div class="callout warn">
+                        <strong>🎯 Vazifa maqsadi:</strong> Foydalanuvchi <strong>mahsulot narxi</strong> va <strong>chegirma foizini (%)</strong> kiritib tugmani bosganida, qancha pul tejalgani va yakuniy to‘lov summasini hisoblaydigan, natijani esa chegirma miqdoriga qarab <strong>har xil rangda</strong> ko‘rsatadigan veb-sahifa yaratish.
+                    </div>
+
+                    <!-- 5 QADAMLI YO'L XARITASI -->
+                    <div class="roadmap-step">
+                        <div class="roadmap-step-header">
+                            <span class="step-tag">1-qadam • HTML skelet</span>
+                            <label style="font-size: 13px; cursor: pointer; font-weight: 600;"><input type="checkbox" onchange="updateHomeworkProgress()"> Bajardim</label>
+                        </div>
+                        <h4 style="margin-bottom: 6px; color: #0f172a;">Sahifa tuzilmasini yig‘ va elementlarga <code>id</code> ber</h4>
+                        <ul style="padding-left: 20px; font-size: 14px; color: #334155;">
+                            <li>Mahsulot narxini kiritish uchun sonli maydon (<code>&lt;input type="number"&gt;</code>) och va unga <code>id="narx"</code> ber.</li>
+                            <li>Chegirma foizini kiritish uchun ikkinchi sonli maydon och va unga <code>id="foiz"</code> ber.</li>
+                            <li>Hisoblashni boshlaydigan <code>&lt;button&gt;</code> yarat va bosilganda (<code>onclick</code>) funksiya chaqirilishini belgilab qo‘y.</li>
+                            <li>Natija chiqishi uchun bo‘sh <code>&lt;div id="natija"&gt;&lt;/div&gt;</code> blokini qo‘sh.</li>
+                        </ul>
+                        <div class="self-check">✅ <strong>O‘zingni tekshir:</strong> Faylni brauzerda ochganingda ikkita kiritish katagi va bitta tugma ko‘rinyaptimi?</div>
+                    </div>
+
+                    <div class="roadmap-step" style="border-left-color: #0ea5e9;">
+                        <div class="roadmap-step-header">
+                            <span class="step-tag" style="background: #e0f2fe; color: #0369a1;">2-qadam • CSS Dizayn (60–30–10)</span>
+                            <label style="font-size: 13px; cursor: pointer; font-weight: 600;"><input type="checkbox" onchange="updateHomeworkProgress()"> Bajardim</label>
+                        </div>
+                        <h4 style="margin-bottom: 6px; color: #0f172a;">Ranglar uyg‘unligini <code>HEX</code> kodlar bilan boshqar</h4>
+                        <ul style="padding-left: 20px; font-size: 14px; color: #334155;">
+                            <li><strong>60% asosiy fon:</strong> <code>body</code> orqa foniga ko‘zni charchatmaydigan och rang (masalan, <code>#f1f5f9</code>) ber.</li>
+                            <li><strong>30% asosiy blok:</strong> Kalkulyator kartochkasiga oq fon (<code>#ffffff</code>) va to‘q ko‘k yoki binafsha chegara (<code>border</code>) ber.</li>
+                            <li><strong>10% aksent tugma:</strong> Tugmani yorqin rangga (<code>#f59e0b</code> yoki <code>#4f46e5</code>) bo‘ya, yozuvi esa oq rangda aniq o‘qilsin.</li>
+                        </ul>
+                        <div class="self-check">✅ <strong>O‘zingni tekshir:</strong> Matn va fon o‘rtasida yetarli kontrast bormi? Barcha yozuvlar qiynalmasdan o‘qilyaptimi?</div>
+                    </div>
+
+                    <div class="roadmap-step" style="border-left-color: #8b5cf6;">
+                        <div class="roadmap-step-header">
+                            <span class="step-tag" style="background: #ede9fe; color: #5b21b6;">3-qadam • Ma’lumotlarni olish</span>
+                            <label style="font-size: 13px; cursor: pointer; font-weight: 600;"><input type="checkbox" onchange="updateHomeworkProgress()"> Bajardim</label>
+                        </div>
+                        <h4 style="margin-bottom: 6px; color: #0f172a;">Kiritilgan qiymatlarni JavaScript orqali o‘qi</h4>
+                        <ul style="padding-left: 20px; font-size: 14px; color: #334155;">
+                            <li><code>&lt;script&gt;</code> tegi ichida tugmaga bog‘langan funksiyani e’lon qil.</li>
+                            <li><code>document.getElementById("narx").value</code> orqali narxni ol va uni albatta <code>Number(...)</code> yordamida songa aylantir.</li>
+                            <li>Xuddi shu tarzda <code>foiz</code> katagidagi qiymatni ham o‘qib, songa aylantirib alohida o‘zgaruvchiga saqla.</li>
+                        </ul>
+                        <div class="self-check">✅ <strong>O‘zingni tekshir:</strong> Kiritilgan sonlar matn kabi yopishib qolmasdan, haqiqiy son sifatida o‘qilyaptimi?</div>
+                    </div>
+
+                    <div class="roadmap-step" style="border-left-color: #f59e0b;">
+                        <div class="roadmap-step-header">
+                            <span class="step-tag" style="background: #fef3c7; color: #92400e;">4-qadam • Matematik formula</span>
+                            <label style="font-size: 13px; cursor: pointer; font-weight: 600;"><input type="checkbox" onchange="updateHomeworkProgress()"> Bajardim</label>
+                        </div>
+                        <h4 style="margin-bottom: 6px; color: #0f172a;">Tejalgan summa va yakuniy to‘lovni hisobla</h4>
+                        <ul style="padding-left: 20px; font-size: 14px; color: #334155;">
+                            <li><strong>Tejalgan pul:</strong> narxni foizga ko‘paytirib, <code>100</code> ga bo‘l.</li>
+                            <li><strong>Yakuniy summa:</strong> boshlang‘ich narxdan tejalgan pulni ayir.</li>
+                        </ul>
+                        <div class="self-check">✅ <strong>O‘zingni tekshir:</strong> Narx <code>200000</code>, chegirma <code>25%</code> kiritilganda tejov <code>50000</code>, yakuniy to‘lov <code>150000</code> chiqyaptimi?</div>
+                    </div>
+
+                    <div class="roadmap-step" style="border-left-color: #10b981;">
+                        <div class="roadmap-step-header">
+                            <span class="step-tag" style="background: #d1fae5; color: #065f46;">5-qadam • Rang bilan boshqarish (Shart operatori)</span>
+                            <label style="font-size: 13px; cursor: pointer; font-weight: 600;"><input type="checkbox" onchange="updateHomeworkProgress()"> Bajardim</label>
+                        </div>
+                        <h4 style="margin-bottom: 6px; color: #0f172a;">Natijani chegirma miqdoriga qarab turli rangda chiqar</h4>
+                        <ul style="padding-left: 20px; font-size: 14px; color: #334155;">
+                            <li><code>if (foiz &gt;= 50)</code> shartini yoz: agar chegirma 50% yoki undan katta bo‘lsa, <code>natija</code> elementining matn rangini (<code>.style.color</code>) <strong>yashil</strong> (<code>#10b981</code>) qil.</li>
+                            <li>Aks holda (<code>else</code>), matn rangini <strong>ko‘k</strong> (<code>#2563eb</code>) qil.</li>
+                            <li><code>innerHTML</code> orqali ekranga ham tejalgan summani, ham to‘lanadigan summani chiqar.</li>
+                        </ul>
+                        <div class="self-check">✅ <strong>Pro Chellenj (ixtiyoriy):</strong> Sahifa tepasiga “🌙 Tungi rejim” tugmasini qo‘shib, bosilganda <code>body</code> fonini <code>#0f172a</code> ga o‘zgartira olasanmi?</div>
+                    </div>
+
+                    <div class="callout" id="hwProgressBox">
+                        <strong>📊 Tayyorgarlik holati:</strong> 5 ta qadamdan <strong id="hwCheckedCount">0</strong> tasi belgilandi. Qiynalsang, <em>★ Bonus: Neon Kalkulyator</em> bo‘limidagi tugmalar ishlashidan ilhom ol!
+                    </div>
+                </div>
+
+                <div class="nav-footer-btns">
+                    <button class="btn btn-outline" onclick="goToSection('sec-7')">← 7-bo‘lim: Test sinovi</button>
+                    <button class="btn btn-primary" onclick="goToSection('sec-9')">9-bo‘lim: Baholash mezonlari →</button>
+                </div>
+            </section>
+
+            <!-- 9. BAHOLASH MEZONLARI -->
+            <section class="section-panel" id="sec-9">
+                <div class="card">
+                    <h2 class="section-heading">9. O‘quvchilarni baholash mezonlari (100 ballik tizim)</h2>
+                    <p class="section-sub">Dars davomidagi faollik, mustahkamlash mashqi va test natijalari asosida yakuniy baho chiqarish tartibi.</p>
+
+                    <div class="callout success" id="finalSummaryCard" style="font-size: 16px;">
+                        📊 <strong>Sizning joriy natijangiz:</strong> Mustahkamlash mashqidan <span id="sumMatchScore">0</span>/20 ball, Test sinovidan <span id="sumQuizScore">0</span>/80 ball. <strong>Jami: <span id="sumTotalScore">0</span> / 100 ball</strong> — <span id="sumGradeText">Hali baholanmagan</span>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Baho</th>
+                                    <th>Ball oralig‘i</th>
+                                    <th>O‘zlashtirish darajasi tavsifi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong style="color: #059669; font-size: 16px;">5 (A’lo)</strong></td>
+                                    <td><strong>86 – 100 ball</strong></td>
+                                    <td>Veb-dizayn tamoyillari, HEX va RGB rang modellarini mukammal biladi; amaliy mashg‘ulotda mustaqil ravishda yuqori kontrastli va estetik veb-sahifa dizaynini yarata oladi; test va mashqlarni xatosiz bajaradi.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong style="color: #2563eb; font-size: 16px;">4 (Yaxshi)</strong></td>
+                                    <td><strong>71 – 85 ball</strong></td>
+                                    <td>Rang kodlari va CSS xususiyatlarini tushunadi, amaliy topshiriqda kichik juz’iy kamchiliklarga yo‘l qo‘ygan holda vazifani to‘liq bajaradi.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong style="color: #d97706; font-size: 16px;">3 (Qoniqarli)</strong></td>
+                                    <td><strong>55 – 70 ball</strong></td>
+                                    <td>Asosiy rang nomlarini biladi, lekin HEX va RGB kodlarini qo‘llashda o‘qituvchi ko‘magiga muhtoj bo‘ladi.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong style="color: #dc2626; font-size: 16px;">2 (Qoniqarsiz)</strong></td>
+                                    <td><strong>0 – 54 ball</strong></td>
+                                    <td>Mavzuning asosiy tushunchalarini o‘zlashtirmagan, amaliy topshiriq va test sinovidan o‘ta olmagan.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="nav-footer-btns">
+                    <button class="btn btn-outline" onclick="goToSection('sec-8')">← 8-bo‘lim: Uyga vazifa</button>
+                    <button class="btn btn-primary" onclick="goToSection('sec-10')">★ Bonus: Neon Kalkulyator →</button>
+                </div>
+            </section>
+
+            <!-- 10. BONUS: NEON KALKULYATOR -->
+            <section class="section-panel" id="sec-10">
+                <div class="card">
+                    <h2 class="section-heading">★ Bonus ko‘rgazma: Neon Kalkulyator (Ranglarni boshqarish)</h2>
+                    <p class="section-sub">O‘quvchilarga bir ko‘rishda “Vau!” dediradigan ko‘rgazma: bir xil HTML tugmalari faqat CSS ranglarini o‘zgartirish orqali qanday ko‘rinishga kirishini sinab ko‘ring.</p>
+
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
+                        <button class="btn btn-outline" onclick="setCalcTheme('#38bdf8', 'rgba(56, 189, 248, 0.28)')">💎 Neon Ko‘k</button>
+                        <button class="btn btn-outline" onclick="setCalcTheme('#10b981', 'rgba(16, 185, 129, 0.28)')">🍀 Zumrad Yashil</button>
+                        <button class="btn btn-outline" onclick="setCalcTheme('#f59e0b', 'rgba(245, 158, 11, 0.28)')">🔥 Quyoshli Apelsin</button>
+                        <button class="btn btn-outline" onclick="setCalcTheme('#ec4899', 'rgba(236, 72, 153, 0.28)')">🌸 Kiberpank Pushti</button>
+                    </div>
+
+                    <div class="calc-studio-grid">
+                        <!-- Interaktiv Neon Kalkulyator -->
+                        <div class="neon-calc" id="neonCalcBox">
+                            <div class="calc-screen">
+                                <div class="calc-history-line" id="calcHist">Tayyor</div>
+                                <div class="calc-main-val" id="calcDisp">0</div>
+                            </div>
+                            <div class="calc-keys">
+                                <button class="c-btn clr" onclick="calcClear()">C</button>
+                                <button class="c-btn op" onclick="calcBack()">⌫</button>
+                                <button class="c-btn op" onclick="calcAppend('%')">%</button>
+                                <button class="c-btn op" onclick="calcAppend('/')">÷</button>
+
+                                <button class="c-btn" onclick="calcAppend('7')">7</button>
+                                <button class="c-btn" onclick="calcAppend('8')">8</button>
+                                <button class="c-btn" onclick="calcAppend('9')">9</button>
+                                <button class="c-btn op" onclick="calcAppend('*')">×</button>
+
+                                <button class="c-btn" onclick="calcAppend('4')">4</button>
+                                <button class="c-btn" onclick="calcAppend('5')">5</button>
+                                <button class="c-btn" onclick="calcAppend('6')">6</button>
+                                <button class="c-btn op" onclick="calcAppend('-')">−</button>
+
+                                <button class="c-btn" onclick="calcAppend('1')">1</button>
+                                <button class="c-btn" onclick="calcAppend('2')">2</button>
+                                <button class="c-btn" onclick="calcAppend('3')">3</button>
+                                <button class="c-btn op" onclick="calcAppend('+')">+</button>
+
+                                <button class="c-btn" onclick="calcAppend('0')">0</button>
+                                <button class="c-btn" onclick="calcAppend('.')">.</button>
+                                <button class="c-btn eq" id="calcEqBtn" onclick="calcEqual()">=</button>
+                            </div>
+                            <div class="calc-history-log" id="calcHistoryLog">
+                                <div style="color: #64748b;">Hisob-kitob tarixi shu yerda saqlanadi...</div>
+                            </div>
+                        </div>
+
+                        <!-- O'quvchilar bilan 10 daqiqada yoziladigan qisqa namuna -->
+                        <div>
+                            <h3>Darsda o‘quvchilar bilan 10 daqiqada yoziladigan qisqa namuna:</h3>
+                            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 10px;">Ushbu kodni 5-bo‘limdagi jonli muharrirga yuklab, rang kodlarini o‘zgartirib ko‘rishingiz mumkin:</p>
+                            <pre class="code-box">&lt;style&gt;
+  body { background: #0f172a; color: white; text-align: center; font-family: sans-serif; }
+  input { font-size: 22px; padding: 10px; border: 2px solid #38bdf8; border-radius: 10px; background: #020617; color: #38bdf8; }
+  button { font-size: 18px; padding: 12px 18px; margin: 4px; border-radius: 10px; border: none; background: #38bdf8; font-weight: bold; }
+&lt;/style&gt;
+&lt;h2&gt;Neon Kalkulyator&lt;/h2&gt;
+&lt;input id="ekran" readonly&gt;&lt;br&gt;&lt;br&gt;
+&lt;button onclick="ekran.value+='7'"&gt;7&lt;/button&gt;
+&lt;button onclick="ekran.value+='+'"&gt;+&lt;/button&gt;
+&lt;button onclick="ekran.value+='8'"&gt;8&lt;/button&gt;
+&lt;button onclick="ekran.value=eval(ekran.value)"&gt;=&lt;/button&gt;
+&lt;button onclick="ekran.value=''"&gt;C&lt;/button&gt;</pre>
+                            <button class="btn btn-primary" onclick="loadCalcToEditor()">🚀 Jonli muharrirda (5-bo‘limda) sinab ko‘rish</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-footer-btns">
+                    <button class="btn btn-outline" onclick="goToSection('sec-9')">← 9-bo‘lim: Baholash mezonlari</button>
+                    <button class="btn btn-primary" onclick="goToSection('sec-1')">↻ Bosh sahifaga qaytish</button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Xabar oynasi (alert() o'rniga) -->
+    <div class="toast" id="toastNotification"></div>
+
+    <script>
+        // Bildirishnoma ko'rsatish
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            toast.textContent = msg;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Buferga nusxalash (iFrame va brauzerlar bilan to'liq mos)
+        function copyStringToClipboard(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast("Nusxalashda xatolik yuz berdi.");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // 1. Yon menyu navigatsiyasi
+        const navBtns = document.querySelectorAll('.nav-btn');
+        const panels = document.querySelectorAll('.section-panel');
+        const sidebar = document.getElementById('sidebar');
+        const menuToggle = document.getElementById('menuToggle');
+
+        function goToSection(sectionId) {
+            navBtns.forEach(b => b.classList.toggle('active', b.dataset.target === sectionId));
+            panels.forEach(p => p.classList.toggle('active', p.id === sectionId));
+            sidebar.classList.remove('open');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', () => goToSection(btn.dataset.target));
+        });
+
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+        });
+
+        // 2. 45 daqiqalik dars taymeri
+        let totalSeconds = 45 * 60;
+        let timerInterval = null;
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerStartBtn = document.getElementById('timerStartBtn');
+        const timerResetBtn = document.getElementById('timerResetBtn');
+
+        function updateTimerText() {
+            const mins = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+            const secs = String(totalSeconds % 60).padStart(2, '0');
+            timerDisplay.textContent = `${mins}:${secs}`;
+        }
+
+        timerStartBtn.addEventListener('click', () => {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                timerStartBtn.textContent = '▶';
+            } else {
+                timerStartBtn.textContent = '⏸';
+                timerInterval = setInterval(() => {
+                    if (totalSeconds > 0) {
+                        totalSeconds--;
+                        updateTimerText();
+                    } else {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                        timerStartBtn.textContent = '▶';
+                        showToast("⏱ 45 daqiqalik dars vaqti yakunlandi!");
+                    }
+                }, 1000);
+            }
+        });
+
+        timerResetBtn.addEventListener('click', () => {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            totalSeconds = 45 * 60;
+            timerStartBtn.textContent = '▶';
+            updateTimerText();
+            showToast("Taymer 45:00 ga qayta tiklandi.");
+        });
+
+        // 3. Interaktiv RGB / HEX / RGBA rang mikseri
+        const rangeR = document.getElementById('rangeR');
+        const rangeG = document.getElementById('rangeG');
+        const rangeB = document.getElementById('rangeB');
+        const rangeA = document.getElementById('rangeA');
+
+        function toHex(n) {
+            return Number(n).toString(16).padStart(2, '0').toUpperCase();
+        }
+
+        function updateColorMixer() {
+            const r = rangeR.value;
+            const g = rangeG.value;
+            const b = rangeB.value;
+            const a = rangeA.value;
+
+            document.getElementById('valR').textContent = r;
+            document.getElementById('valG').textContent = g;
+            document.getElementById('valB').textContent = b;
+            document.getElementById('valA').textContent = a;
+
+            const hex = `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+            const rgb = `rgb(${r}, ${g}, ${b})`;
+            const rgba = `rgba(${r}, ${g}, ${b}, ${a})`;
+
+            const box = document.getElementById('colorPreviewBox');
+            box.style.backgroundColor = rgba;
+
+            const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+            const isLight = brightness > 135 || Number(a) < 0.45;
+            box.style.color = isLight ? '#0f172a' : '#ffffff';
+            document.getElementById('contrastHint').textContent = isLight
+                ? "Kontrast: Och fon — to‘q rangli matn tavsiya etiladi"
+                : "Kontrast: To‘q fon — oq rangli matn tavsiya etiladi";
+
+            document.getElementById('hexPill').textContent = hex;
+            document.getElementById('rgbPill').textContent = rgb;
+            document.getElementById('rgbaPill').textContent = rgba;
+        }
+
+        [rangeR, rangeG, rangeB, rangeA].forEach(el => el.addEventListener('input', updateColorMixer));
+
+        function copyText(el) {
+            const orig = el.textContent;
+            copyStringToClipboard(orig, `Nusxa olindi: ${orig}`);
+            el.textContent = "Nusxa olindi! ✓";
+            setTimeout(() => { el.textContent = orig; }, 1000);
+        }
+
+        // 4. Mini veb-sahifa mavzulari simulyatori
+        function applySiteTheme(theme) {
+            const body = document.getElementById('miniSiteBody');
+            const header = document.getElementById('miniSiteHeader');
+            const logo = document.getElementById('miniSiteLogo');
+            const heading = document.getElementById('miniSiteHeading');
+            const btn = document.getElementById('miniSiteBtn');
+            const code = document.getElementById('miniSiteCssCode');
+
+            const themes = {
+                light: {
+                    bg: '#ffffff', fg: '#1e293b', accent: '#4f46e5', btnBg: '#4f46e5', btnFg: '#ffffff',
+                    css: 'background-color: #FFFFFF; color: #1E293B;'
+                },
+                dark: {
+                    bg: '#0f172a', fg: '#f1f5f9', accent: '#38bdf8', btnBg: '#38bdf8', btnFg: '#0f172a',
+                    css: 'background-color: #0F172A; color: #F1F5F9;'
+                },
+                nature: {
+                    bg: '#ecfdf5', fg: '#064e3b', accent: '#059669', btnBg: '#059669', btnFg: '#ffffff',
+                    css: 'background-color: #ECFDF5; color: #064E3B;'
+                },
+                ocean: {
+                    bg: '#eff6ff', fg: '#1e3a8a', accent: '#2563eb', btnBg: '#f59e0b', btnFg: '#ffffff',
+                    css: 'background-color: #EFF6FF; color: #1E3A8A;'
+                },
+                bad: {
+                    bg: '#ff0000', fg: '#0000ff', accent: '#ffff00', btnBg: '#ff00ff', btnFg: '#00ff00',
+                    css: 'background-color: red; color: blue; /* XATO: Ko‘zni charchatadi! */'
+                }
+            };
+
+            const t = themes[theme];
+            body.style.backgroundColor = t.bg;
+            body.style.color = t.fg;
+            header.style.borderBottomColor = t.accent;
+            logo.style.color = t.accent;
+            heading.style.color = t.accent;
+            btn.style.backgroundColor = t.btnBg;
+            btn.style.color = t.btnFg;
+            code.textContent = t.css;
+        }
+
+        // 5. Jonli HTML/CSS muharriri
+        const defaultHtmlCode = document.getElementById('liveCodeInput').value;
+
+        function runLiveCode() {
+            const code = document.getElementById('liveCodeInput').value;
+            const frame = document.getElementById('livePreviewFrame');
+            frame.srcdoc = code;
+        }
+
+        function resetLiveCode() {
+            document.getElementById('liveCodeInput').value = defaultHtmlCode;
+            runLiveCode();
+            showToast("Dastlabki kod tiklandi.");
+        }
+
+        function loadSampleSolution() {
+            document.getElementById('liveCodeInput').value = `<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body {
+    background-color: #e0f2fe;
+    font-family: 'Segoe UI', sans-serif;
+    padding: 20px;
+  }
+  .card {
+    background-color: #ffffff;
+    border-left: 6px solid #0369a1;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  h1 {
+    color: #0369a1;
+    margin-bottom: 8px;
+  }
+  p {
+    color: #334155;
+    margin-bottom: 14px;
+  }
+  button {
+    background-color: #f59e0b;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Ajoyib ranglar uyg‘unligi!</h1>
+    <p>60% och fon, 30% to‘q ko‘k sarlavha va 10% yorqin tugma ishlatildi.</p>
+    <button>A’lo natija!</button>
+  </div>
+</body>
+</html>`;
+            runLiveCode();
+            showToast("Tayyor namuna yuklandi!");
+        }
+
+        runLiveCode();
+
+        // 6. Umumiy ball hisoblagichi (100 ball)
+        let matchScore = 0;
+        let quizScore = 0;
+
+        function updateGlobalScore() {
+            const total = matchScore + quizScore;
+            document.getElementById('globalScoreBadge').textContent = `🏆 To‘plangan ball: ${total} / 100`;
+            document.getElementById('sumMatchScore').textContent = matchScore;
+            document.getElementById('sumQuizScore').textContent = quizScore;
+            document.getElementById('sumTotalScore').textContent = total;
+
+            let grade = "2 (Qoniqarsiz)";
+            if (total >= 86) grade = "5 (A’lo) 🌟";
+            else if (total >= 71) grade = "4 (Yaxshi) 👍";
+            else if (total >= 55) grade = "3 (Qoniqarli)";
+            document.getElementById('sumGradeText').textContent = grade;
+        }
+
+        // 7. Mustahkamlash mashqi (20 ball)
+        function checkMatching() {
+            const selects = document.querySelectorAll('#matchingContainer select');
+            let correct = 0;
+            selects.forEach(sel => {
+                if (sel.value === sel.dataset.ans) {
+                    correct++;
+                    sel.style.borderColor = '#10b981';
+                    sel.style.backgroundColor = '#ecfdf5';
+                } else {
+                    sel.style.borderColor = '#ef4444';
+                    sel.style.backgroundColor = '#fef2f2';
+                }
+            });
+            matchScore = correct * 4;
+            document.getElementById('matchResultMsg').textContent = `Natija: 5 tadan ${correct} tasi to‘g‘ri (${matchScore} / 20 ball)`;
+            updateGlobalScore();
+        }
+
+        // 8. 8 savollik test sinovi (80 ball)
+        const quizData = [
+            {
+                q: "1. CSS da matn rangini o‘zgartirish uchun qaysi xususiyat ishlatiladi?",
+                opts: ["background-color", "color", "text-style", "font-paint"],
+                ans: 1
+            },
+            {
+                q: "2. HEX rang kodida jami nechta o‘n oltilik belgi (raqam yoki harf) qatnashadi?",
+                opts: ["3 ta", "4 ta", "6 ta", "8 ta"],
+                ans: 2
+            },
+            {
+                q: "3. RGB rang modelida har bir rang kanali (Red, Green, Blue) qaysi oraliqda qiymat oladi?",
+                opts: ["0 dan 100 gacha", "1 dan 16 gacha", "0 dan 255 gacha", "0 dan 360 gacha"],
+                ans: 2
+            },
+            {
+                q: "4. Veb-dizayndagi “60–30–10” qoidasida 60% nimani anglatadi?",
+                opts: ["Tugmalar rangini", "Asosiy orqa fon rangini", "Sarlavha harflarini", "Rasmlar sonini"],
+                ans: 1
+            },
+            {
+                q: "5. Quyidagi kodlardan qaysi biri mutlaq qora rangni bildiradi?",
+                opts: ["#FFFFFF", "#FF0000", "#000000", "rgb(255, 255, 255)"],
+                ans: 2
+            },
+            {
+                q: "6. RGBA formatidagi 'A' (Alpha) parametri nimani boshqaradi?",
+                opts: ["Rangning yorqinligini", "Rangning shaffoflik darajasini (0.0 dan 1.0 gacha)", "Shrift o‘lchamini", "Chegara qalinligini"],
+                ans: 1
+            },
+            {
+                q: "7. Elementning orqa fon rangini berish uchun to‘g‘ri yozilgan CSS qoidasini toping:",
+                opts: ["bg-color: blue;", "background-color: #38bdf8;", "color-back: rgb(0,0,0);", "back: green;"],
+                ans: 1
+            },
+            {
+                q: "8. Foydalanuvchi matnni qiynalmasdan o‘qishi uchun qanday rang tanlash to‘g‘ri?",
+                opts: ["Qizil fonga yashil matn", "Sariq fonga oq matn", "Och rangli fonga to‘q rangli matn (yuqori kontrast)", "To‘q ko‘k fonga qora matn"],
+                ans: 2
+            }
+        ];
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = quizData.map((item, idx) => `
+                <div class="quiz-q" id="qBlock${idx}">
+                    <p class="q-title">${item.q}</p>
+                    ${item.opts.map((opt, oIdx) => `
+                        <label class="quiz-opt" id="q${idx}_opt${oIdx}">
+                            <input type="radio" name="q_${idx}" value="${oIdx}"> ${opt}
+                        </label>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+
+        function submitQuiz() {
+            let correctCount = 0;
+            quizData.forEach((item, idx) => {
+                const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
+                item.opts.forEach((_, oIdx) => {
+                    const lbl = document.getElementById(`q${idx}_opt${oIdx}`);
+                    lbl.classList.remove('correct-ans', 'wrong-ans');
+                    if (oIdx === item.ans) {
+                        lbl.classList.add('correct-ans');
+                    }
+                });
+                if (selected) {
+                    const val = Number(selected.value);
+                    if (val === item.ans) {
+                        correctCount++;
+                    } else {
+                        document.getElementById(`q${idx}_opt${val}`).classList.add('wrong-ans');
+                    }
+                }
+            });
+
+            quizScore = correctCount * 10;
+            updateGlobalScore();
+
+            const box = document.getElementById('quizResultBox');
+            box.style.display = 'block';
+            box.innerHTML = `🎉 <strong>Test yakunlandi!</strong> Siz 8 ta savoldan <strong>${correctCount}</strong> tasiga to‘g‘ri javob berdingiz va <strong>${quizScore} / 80 ball</strong> to‘pladingiz. Umumiy natijangizni <em>9-bo‘lim: Baholash mezonlari</em>da ko‘rishingiz mumkin.`;
+        }
+
+        function resetQuiz() {
+            quizScore = 0;
+            updateGlobalScore();
+            document.getElementById('quizResultBox').style.display = 'none';
+            renderQuiz();
+        }
+
+        renderQuiz();
+
+        // 9. Uyga vazifa progress chek-listi
+        function updateHomeworkProgress() {
+            const checked = document.querySelectorAll('#sec-8 input[type="checkbox"]:checked').length;
+            document.getElementById('hwCheckedCount').textContent = checked;
+            const box = document.getElementById('hwProgressBox');
+            if (checked === 5) {
+                box.className = 'callout success';
+                box.innerHTML = '🏆 <strong>Ajoyib!</strong> Sen barcha 5 ta qadamni bajarding! Endi tayyor faylingni o‘qituvchiga ko‘rsatishga tayyorsan.';
+            } else {
+                box.className = 'callout';
+                box.innerHTML = `<strong>📊 Tayyorgarlik holati:</strong> 5 ta qadamdan <strong id="hwCheckedCount">${checked}</strong> tasi belgilandi. Qiynalsang, <em>★ Bonus: Neon Kalkulyator</em> bo‘limidagi tugmalar ishlashidan ilhom ol!`;
+            }
+        }
+
+        // 10. Bonus Neon Kalkulyator mantiqi va tarixi
+        let calcExpr = "";
+        let calcHistoryItems = [];
+        const calcDisp = document.getElementById('calcDisp');
+        const calcHist = document.getElementById('calcHist');
+        const calcHistoryLog = document.getElementById('calcHistoryLog');
+
+        function calcAppend(val) {
+            const ops = ['+', '-', '*', '/', '%'];
+            const last = calcExpr.slice(-1);
+            if (ops.includes(val) && ops.includes(last)) {
+                calcExpr = calcExpr.slice(0, -1) + val;
+            } else {
+                calcExpr += val;
+            }
+            calcDisp.textContent = calcExpr;
+        }
+
+        function calcClear() {
+            calcExpr = "";
+            calcDisp.textContent = "0";
+            calcHist.textContent = "Tozalandi";
+        }
+
+        function calcBack() {
+            calcExpr = calcExpr.slice(0, -1);
+            calcDisp.textContent = calcExpr || "0";
+        }
+
+        function calcEqual() {
+            if (!calcExpr) return;
+            try {
+                if (!/^[0-9+\-*/%.() ]+$/.test(calcExpr)) {
+                    throw new Error("Noto‘g‘ri ifoda");
+                }
+                const prettyExpr = calcExpr.replace(/\*/g, '×').replace(/\//g, '÷');
+                const res = Function('"use strict";return (' + calcExpr + ')')();
+                if (!isFinite(res)) {
+                    throw new Error("0 ga bo‘lish mumkin emas");
+                }
+                const formatted = String(Number(res.toFixed(6)));
+                calcHist.textContent = prettyExpr + " =";
+                calcExpr = formatted;
+                calcDisp.textContent = calcExpr;
+
+                calcHistoryItems.unshift(`${prettyExpr} = ${formatted}`);
+                if (calcHistoryItems.length > 4) calcHistoryItems.pop();
+                calcHistoryLog.innerHTML = calcHistoryItems.map(item => `<div>• ${item}</div>`).join('');
+            } catch (e) {
+                calcDisp.textContent = "Xato!";
+                calcExpr = "";
+            }
+        }
+
+        function setCalcTheme(color, glow) {
+            const box = document.getElementById('neonCalcBox');
+            const eq = document.getElementById('calcEqBtn');
+            box.style.borderColor = color;
+            box.style.boxShadow = `0 0 28px ${glow}`;
+            calcDisp.style.color = color;
+            eq.style.backgroundColor = color;
+            document.querySelectorAll('.c-btn.op').forEach(b => b.style.color = color);
+        }
+
+        function loadCalcToEditor() {
+            document.getElementById('liveCodeInput').value = `<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { background: #0f172a; color: white; text-align: center; font-family: sans-serif; padding-top: 20px; }
+  input { font-size: 20px; padding: 10px; border: 2px solid #38bdf8; border-radius: 10px; background: #020617; color: #38bdf8; width: 210px; text-align: right; }
+  button { font-size: 16px; padding: 10px 16px; margin: 4px; border-radius: 8px; border: none; background: #38bdf8; color: #0f172a; font-weight: bold; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h2>Neon Kalkulyator</h2>
+  <input id="ekran" readonly><br><br>
+  <button onclick="ekran.value+='7'">7</button>
+  <button onclick="ekran.value+='+'">+</button>
+  <button onclick="ekran.value+='8'">8</button>
+  <button onclick="ekran.value=eval(ekran.value)">=</button>
+  <button onclick="ekran.value=''">C</button>
+</body>
+</html>`;
+            goToSection('sec-5');
+            runLiveCode();
+            showToast("🚀 Kalkulyator kodi 5-bo‘limdagi jonli muharrirga yuklandi!");
+        }
+    </script>
+</body>
+</html>
